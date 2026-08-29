@@ -55,8 +55,13 @@
       video.play().catch(function () {});
     });
     video.play().catch(function () {});
-    tick();
-    timers.push(setInterval(tick, 120));
+    var rafId = null;
+    function loop() {
+      tick();
+      rafId = requestAnimationFrame(loop);
+    }
+    loop();
+    timers.push({ cancel: function () { if (rafId) cancelAnimationFrame(rafId); } });
   }
 
   function setupVideo() {
@@ -78,6 +83,9 @@
   window.onThemeChange = setupVideo;
 
   window.addEventListener('beforeunload', function () {
-    timers.forEach(function (id) { clearInterval(id); });
+    timers.forEach(function (t) {
+      if (t && typeof t.cancel === 'function') t.cancel();
+      else clearInterval(t);
+    });
   });
 })();

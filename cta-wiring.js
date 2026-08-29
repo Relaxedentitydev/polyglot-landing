@@ -36,4 +36,17 @@
       }
     });
   });
+
+  // Top-nav links (Features / Compare / Pricing, etc). Each theme block
+  // duplicates its sections with a "-dark"/"-light" suffixed id (same
+  // pattern as the hero demo above) since both theme copies exist in the
+  // DOM at once and only one is visible.
+  document.querySelectorAll('[data-scroll-to]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var name = el.getAttribute('data-scroll-to');
+      var mode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var section = document.getElementById(name + '-' + mode);
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 })();
